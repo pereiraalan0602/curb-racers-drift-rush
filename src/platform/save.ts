@@ -1,0 +1,3 @@
+export interface SaveData{coins:number;trophies:number;wins:number;car:number;paint:string;wheel:number;upgrades:{speed:number;drift:number;turbo:number}}
+const KEY='curb-racers-save-v1';const defaults:SaveData={coins:500,trophies:0,wins:0,car:0,paint:'#a8f04b',wheel:0,upgrades:{speed:0,drift:0,turbo:0}};
+export class LocalSaveAdapter{load():SaveData{try{const raw=localStorage.getItem(KEY);if(!raw)return structuredClone(defaults);const d=JSON.parse(raw) as SaveData;return {...defaults,...d,upgrades:{...defaults.upgrades,...d.upgrades}};}catch{return structuredClone(defaults);}}save(data:SaveData):void{localStorage.setItem(KEY,JSON.stringify(data));}}
